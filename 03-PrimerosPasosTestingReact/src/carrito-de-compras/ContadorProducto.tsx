@@ -22,7 +22,7 @@ interface DatosProductos {
 
 
 const ContadorProducto = ({ name, agregarProducto, restarProducto }: DatosProductos) => {
-    const [contador, setContador] = useState(0)
+    const [contador, setContador] = useState(2)
 
 
 
@@ -46,14 +46,20 @@ const ContadorProducto = ({ name, agregarProducto, restarProducto }: DatosProduc
             className="listaItems"
         >
             <span className="textoItems">{name}</span>
+            
+
             <button
                 onClick={handleSubtract}
                 onMouseEnter={() => console.log(`Pasas por encima de ${name}`)}
             >-{restarProducto}</button>
+
+
             <button
                 onClick={handleAdd}
             >+{agregarProducto}</button>
             <span><strong>{contador}</strong></span>
+
+       
         </section>
     );
 }

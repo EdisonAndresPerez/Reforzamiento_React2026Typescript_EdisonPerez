@@ -7,7 +7,7 @@ describe('ComponenteTarea', () => {
     test('Mostrar el nombre y apellido del componente', () => {
 
         const { container } = render(<ComponenteTarea />)
-        screen.debug();
+        // screen.debug();
 
         const h1 = container.querySelector('h1');
         const h3 = container.querySelector('h3');
