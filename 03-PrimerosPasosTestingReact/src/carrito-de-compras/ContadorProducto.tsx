@@ -27,8 +27,8 @@ const ContadorProducto = ({ name, agregarProducto, restarProducto }: DatosProduc
 
 
     const handleAdd = () => {
+        console.log('Desde el archivo test.tsx')
         setContador(contador + 1)
-        console.log('sumar')
     }
     const handleSubtract = () => {
         if (contador === 0) return
@@ -47,6 +47,9 @@ const ContadorProducto = ({ name, agregarProducto, restarProducto }: DatosProduc
         >
             <span className="textoItems">{name}</span>
             
+            <button
+                onClick={handleAdd}
+            >+{agregarProducto}</button>
 
             <button
                 onClick={handleSubtract}
@@ -54,9 +57,6 @@ const ContadorProducto = ({ name, agregarProducto, restarProducto }: DatosProduc
             >-{restarProducto}</button>
 
 
-            <button
-                onClick={handleAdd}
-            >+{agregarProducto}</button>
             <span><strong>{contador}</strong></span>
 
        

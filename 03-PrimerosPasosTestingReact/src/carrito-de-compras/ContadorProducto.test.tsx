@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/dom";
+import { fireEvent, screen } from "@testing-library/dom";
 import { render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import ContadorProducto from "./ContadorProducto";
@@ -6,9 +6,6 @@ import ContadorProducto from "./ContadorProducto";
 
 //Prueba con SNAPSHOT 
 describe('ContadorProducto', () => {
-
-
-
     test('mostrar los valores por defecto', () => {
 
         const name = 'Control de nintendo'
@@ -23,11 +20,6 @@ describe('ContadorProducto', () => {
 
     
     })
-
-
-
-
-
     test('mostrar los valores por defecto', () => {
 
         const name = 'Test1'
@@ -38,8 +30,17 @@ describe('ContadorProducto', () => {
         expect(screen.getByText(name)).toBeDefined();
         expect(screen.getByText(name)).not.toBeNull();
 
+    })
+    test('Mostrar incremento al boton +', () => {
 
-     
+        render(<ContadorProducto name={name} agregarProducto={0} restarProducto={0} />)
+
+        const [buttonAdd] = screen.getAllByRole('button')
+        console.log(buttonAdd.innerHTML)
+
+        fireEvent.click(buttonAdd)
+
+        expect(screen.getByText('3')).toBeDefined();
     })
 
    
