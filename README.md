@@ -1,6 +1,6 @@
-# React 2026 · TypeScript — Reforzamiento y primeros pasos
+# React 2026 · TypeScript — Reforzamiento, primeros pasos y testing
 
-Apuntes y ejercicios del curso **React de cero a experto** de Fernando Herrera (DevTalles). Cada módulo tiene su propia carpeta y rama; `main` reúne ambos.
+Apuntes y ejercicios del curso **React de cero a experto** de Fernando Herrera (DevTalles). Cada módulo tiene su propia carpeta y rama; `main` integra los módulos.
 
 **Autor:** Edison Andrés Pérez Martínez
 
@@ -10,7 +10,8 @@ Apuntes y ejercicios del curso **React de cero a experto** de Fernando Herrera (
 | --- | --- |
 | `01-reforzamiento_typescript` | Módulo 01 — JavaScript moderno y TypeScript |
 | `02-primerosPasos_React` | Módulo 02 — fundamentos de React con Vite + TypeScript |
-| `main` | Oficial: ambos módulos juntos |
+| `03-PrimerosPasosTestingReact` | Módulo 03 — testing con Vitest + Testing Library |
+| `main` | Integración de los módulos 01, 02 y 03 |
 
 ## Módulo 01 — Reforzamiento (`01-Reforzamiento2025/`)
 
@@ -34,18 +35,6 @@ JavaScript moderno y TypeScript antes de entrar de lleno a React.
 
 Los tipos de apoyo están en `src/data/heroes.data.ts` y `src/data/giphy.response.ts`.
 
-### Estructura
-
-```text
-01-Reforzamiento2025/
-├── src/
-│   ├── bases/       # ejercicios numerados del módulo
-│   ├── data/        # datos y tipos de apoyo
-│   └── main.tsx     # activa un ejercicio a la vez
-├── .env.example
-└── package.json
-```
-
 ### Cómo ejecutar
 
 ```bash
@@ -53,21 +42,11 @@ cd 01-Reforzamiento2025
 npm install
 npm run dev
 npm run build   # tsc -b && vite build
-npm run lint    # eslint .
-npx tsc -b      # solo chequeo de tipos
+npm run lint
+npx tsc -b
 ```
 
-Para probar otro ejercicio, abre `src/main.tsx` y deja una sola importación de `./bases/...` activa. Cada archivo ejecuta sus propios `console.log`, `fetch` o cambios en el DOM al importarse.
-
-### Variable de entorno (Giphy)
-
-Los ejercicios 10 y 11 consumen la API de Giphy. La clave se lee desde `VITE_GIPHY_API_KEY`:
-
-```bash
-cp .env.example .env.local
-```
-
-Luego completa `.env.local` con tu API key. Ese archivo está ignorado por Git y no se publica.
+Para probar otro ejercicio, abre `src/main.tsx` y deja una sola importación de `./bases/...` activa. Los ejercicios 10 y 11 requieren `VITE_GIPHY_API_KEY` en `.env.local` (ver `.env.example`).
 
 ## Módulo 02 — Primeros pasos con React (`02-PrimerosPasosReact/PrimerosPasosReact/`)
 
@@ -77,37 +56,16 @@ Fundamentos de React usando Vite + TypeScript.
 
 | # | Tema | Archivo | Puntos clave |
 |---|------|---------|--------------|
-| 01 | Limpieza de la plantilla | `index.html`, `src/main.tsx` | Se eliminan `App.tsx`, los CSS y los assets de ejemplo; `index.html` carga `/src/main.tsx` y monta en `#root`. |
+| 01 | Limpieza de la plantilla | `index.html`, `src/main.tsx` | Se eliminan `App.tsx`, los CSS y assets de ejemplo; `index.html` carga `/src/main.tsx` y monta en `#root`. |
 | 02 | Primer componente | `src/PrimerComponente.tsx`, `src/main.tsx` | Función que devuelve JSX, exportación `default` e importación desde el entry point. |
-| 03 | Impresión de variables | `src/ComponenteTarea.tsx` | Variables declaradas fuera del componente, interpolación `{nombre}` y `join(', ')` para arreglos. |
-| 04 | Condicionales y estilos en JSX | `src/ComponenteTarea.tsx` | Ternario para valores booleanos, objeto `style={{ ... }}` con llaves dobles y `JSON.stringify()`. |
-| 05 | Componente del carrito | `src/carrito-de-compras/ContadorProducto.tsx` | Componente propio en su carpeta, con botones de sumar/restar y un contador. |
-| 06 | Props con TypeScript | `src/carrito-de-compras/ContadorProducto.tsx`, `src/PrimerComponente.tsx` | Interface `DatosProductos`, desestructuración de props y valores enviados desde el componente padre. |
-| 07 | Listas y `key` | `src/PrimerComponente.tsx` | Arreglo tipado con `itemsDelCarrito`, recorrido con `.map()` y `key={nombreProducto}` para identificar cada fila. |
-| 08 | Eventos del DOM | `src/carrito-de-compras/ContadorProducto.tsx` | `onClick` y `onMouseEnter`, funciones flecha y `console.log` para ver cuándo se disparan. |
-| 09 | Hook `useState` | `src/carrito-de-compras/ContadorProducto.tsx` | Estado local `contador`, función `setContador` y manejadores `handleAdd` / `handleSubtract`. |
-| 10 | CSS por componente | `src/carrito-de-compras/ContadorProducto.css` | Import relativo al final de los imports, clases `listaItems` y `textoItems` aplicadas con `className`. |
-
-El objetivo es establecer una base sólida de los fundamentos de React sobre la cual continuar desarrollando.
-
-### Estructura
-
-```text
-02-PrimerosPasosReact/
-└── PrimerosPasosReact/
-    ├── public/                 # favicon.svg e icons.svg
-    ├── index.html              # carga /src/main.tsx y define #root
-    ├── package.json
-    └── src/
-        ├── main.tsx            # punto de entrada; monta el componente activo
-        ├── PrimerComponente.tsx         # carrito, componente activo
-        ├── ComponenteTarea.tsx          # primera tarea, sin montar
-        └── carrito-de-compras/
-            ├── ContadorProducto.tsx
-            └── ContadorProducto.css
-```
-
-`main.tsx` monta `PrimerComponente` dentro de `<StrictMode>` en `#root`. Para probar otro componente, cambia su import y su JSX en `main.tsx` (por ejemplo `ComponenteTarea`, que están comentados).
+| 03 | Impresión de variables | `src/ComponenteTarea.tsx` | Variables fuera del componente, interpolación `{nombre}` y `join(', ')` para arreglos. |
+| 04 | Condicionales y estilos en JSX | `src/ComponenteTarea.tsx` | Ternario, objeto `style={{ ... }}` y `JSON.stringify()`. |
+| 05 | Componente del carrito | `src/carrito-de-compras/ContadorProducto.tsx` | Componente con botones sumar/restar y contador. |
+| 06 | Props con TypeScript | `src/carrito-de-compras/ContadorProducto.tsx`, `src/PrimerComponente.tsx` | Interface `DatosProductos`, desestructuración de props y valores desde el padre. |
+| 07 | Listas y `key` | `src/PrimerComponente.tsx` | Arreglo tipado, `.map()` y `key={nombreProducto}`. |
+| 08 | Eventos del DOM | `src/carrito-de-compras/ContadorProducto.tsx` | `onClick` y `onMouseEnter`. |
+| 09 | Hook `useState` | `src/carrito-de-compras/ContadorProducto.tsx` | Estado local `contador`, `setContador`, `handleAdd` y `handleSubtract`. |
+| 10 | CSS por componente | `src/carrito-de-compras/ContadorProducto.css` | Import CSS y clases aplicadas con `className`. |
 
 ### Cómo ejecutar
 
@@ -115,14 +73,52 @@ El objetivo es establecer una base sólida de los fundamentos de React sobre la 
 cd 02-PrimerosPasosReact/PrimerosPasosReact
 npm install
 npm run dev
-npm run build   # tsc -b && vite build
-npm run lint    # eslint .
-npx tsc -b      # solo chequeo de tipos
+npm run build
+npm run lint
+npx tsc -b
+```
+
+`main.tsx` monta `PrimerComponente` en `#root`. Para probar `ComponenteTarea`, cambia el import/JSX en `main.tsx`.
+
+## Módulo 03 — Testing con Vitest (`03-PrimerosPasosTestingReact/`)
+
+Pruebas unitarias y de componentes sobre la app del módulo 02 usando Vitest + Testing Library.
+
+### Qué se está aprendiendo
+
+| Tema | Archivo / Config | Puntos clave |
+| --- | --- | --- |
+| Vitest | `vite.config.ts`, `package.json` | Configuración con `defineConfig` de `vitest/config`, entorno `jsdom`, scripts `test`, `test:watch` y `coverage`. |
+| Vitest UI / ejecución | `package.json` | Ejecución con `vitest`, modo watch y `vitest run --coverage`. |
+| Setup de pruebas | `src/test/setup.ts` | Registro de `@testing-library/jest-dom/vitest` y `cleanup` con `afterEach`. |
+| Describe y Test | `src/helpers/math.helpers.test.ts` | Agrupación con `describe`, casos con `test`, patrón AAA (Arrange, Act, Assert) y aserciones con `expect`/`toBe`. |
+| Pruebas de helpers | `src/helpers/math.helpers.ts` | Funciones puras `add`, `subtract`, `multiply`, `divide` cubiertas con pruebas unitarias. |
+| Testing Library | `src/carrito-de-compras/ContadorProducto.test.tsx` | `render`, `screen`, `getByText`, `getAllByRole`, consultas por rol/nombre y matchers de jest-dom. |
+| Eventos en pruebas | `src/carrito-de-compras/ContadorProducto.test.tsx` | Simulación de clicks con `fireEvent.click`, validación de incremento, decremento y límite en 0. |
+| Snapshots | `src/ComponenteTarea.test.tsx`, `src/__snapshots__/` | `toMatchSnapshot()` para validar renderizado y detectar cambios inesperados. |
+| Mock de componentes | `src/PrimerComponente.test.tsx` | `vi.mock` para reemplazar `ContadorProducto` por un componente ficticio y aislar `PrimerComponente`. |
+| Props y argumentos | `src/PrimerComponente.test.tsx` | Verificación de props enviadas al mock mediante atributos/data y snapshots de argumentos renderizados. |
+| Depuración en consola | `src/carrito-de-compras/ContadorProducto.test.tsx` | Uso de `screen.debug()` y `console.log` durante la depuración de pruebas. |
+| Cobertura | `package.json`, `coverage/` | `@vitest/coverage-v8` e índice de cobertura HTML con `npm run coverage`. |
+
+### Cómo ejecutar
+
+```bash
+cd 03-PrimerosPasosTestingReact
+npm install
+npm run dev
+npm test
+npm run test:watch
+npm run coverage
+npm run build
+npm run lint
+npx tsc -b
 ```
 
 ## Estado
 
-- `main` concentra ambos módulos; las ramas 01 y 02 se mantienen separadas para trabajar cada módulo por aparte.
-- Algunos ejercicios del módulo 01 conservan variables sin usar de forma intencional y `src/data/heroes.data.ts` usa `enum Owner`, incompatible con `erasableSyntaxOnly`; por eso `build`/`lint` aún reportan errores docentes.
-- En el módulo 02 el ejercicio del carrito está en progreso (`cantidadProducto` y `handleSubtract` sin usar), así que `build`/`lint` también fallan. Trata cualquier error nuevo como una regresión.
+- `main` integra módulos 01, 02 y 03; las ramas de módulo se mantienen independientes para trabajo por separado.
+- Módulo 01: hay errores docentes conocidos (`build`/`lint` no limpios por variables sin usar, `enum Owner` y falsos positivos react-hooks).
+- Módulo 02: el ejercicio del carrito tiene errores docentes conocidos de `build`/`lint`.
+- Módulo 03: `test`, `lint`, `tsc -b` y `build` pasan en el baseline.
 - Los PDFs del curso no se versionan en este repositorio.

@@ -1,0 +1,63 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PrimerComponente > debe coincidir con el snapshot de las props del primer producto 1`] = `
+{
+  "agregarProducto": "1",
+  "cantidadProducto": "1",
+  "name": "Zelda ocarina of time Remake",
+  "restarProducto": "1",
+}
+`;
+
+exports[`PrimerComponente > debe coincidir con el snapshot de los nombres de productos renderizados 1`] = `
+[
+  "Zelda ocarina of time Remake",
+  "GTA 6",
+  "Wow Forever",
+  "Residen evil 2",
+]
+`;
+
+exports[`PrimerComponente > debe coincidir con el snapshot del renderizado inicial 1`] = `
+<div>
+  <h1>
+    Carrito de Compras - BunkerAmericano
+  </h1>
+  <div
+    data-agregar="1"
+    data-cantidad="1"
+    data-name="Zelda ocarina of time Remake"
+    data-restar="1"
+    data-testid="contador-producto-ficticio"
+  >
+    Zelda ocarina of time Remake
+  </div>
+  <div
+    data-agregar="1"
+    data-cantidad="1"
+    data-name="GTA 6"
+    data-restar="1"
+    data-testid="contador-producto-ficticio"
+  >
+    GTA 6
+  </div>
+  <div
+    data-agregar="1"
+    data-cantidad="1"
+    data-name="Wow Forever"
+    data-restar="1"
+    data-testid="contador-producto-ficticio"
+  >
+    Wow Forever
+  </div>
+  <div
+    data-agregar="1"
+    data-cantidad="1"
+    data-name="Residen evil 2"
+    data-restar="1"
+    data-testid="contador-producto-ficticio"
+  >
+    Residen evil 2
+  </div>
+</div>
+`;
