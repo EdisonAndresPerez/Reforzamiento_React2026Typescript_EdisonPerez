@@ -55,6 +55,18 @@ describe('ContadorProducto', () => {
         expect(screen.getByText('5')).toBeDefined()
     })
 
+    test('Mostrar que el boton decremento no puede ser menor a 0 ', () => {
+        const name = 'Test decrementar producto'
+        const cantidadProducto = 0
+    
+        render(<ContadorProducto name={name} cantidadProducto={cantidadProducto} agregarProducto={0} restarProducto={0} />)
+        
+        const [buttonSubtract] = screen.getAllByRole('button', { name: /-/i })
+        fireEvent.click(buttonSubtract)
+    
+        expect(screen.getByText('0')).toBeDefined()
+    })
+
    
 
    
