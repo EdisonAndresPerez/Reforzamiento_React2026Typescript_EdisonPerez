@@ -21,8 +21,8 @@ interface DatosProductos {
 
 
 
-const ContadorProducto = ({ name, agregarProducto, restarProducto }: DatosProductos) => {
-    const [contador, setContador] = useState(2)
+const ContadorProducto = ({ name, agregarProducto, restarProducto, cantidadProducto=2 }: DatosProductos) => {
+    const [contador, setContador] = useState(cantidadProducto)
 
 
 
@@ -31,6 +31,7 @@ const ContadorProducto = ({ name, agregarProducto, restarProducto }: DatosProduc
         setContador(contador + 1)
     }
     const handleSubtract = () => {
+        console.log('Desde el archivo test.tsx click en el boton -')
         if (contador === 0) return
         setContador(contador - 1)
     }
