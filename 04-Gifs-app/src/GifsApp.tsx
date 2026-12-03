@@ -1,9 +1,17 @@
 
 const GifsApp = () => {
     return (
-        <div>
-            
+        <div className="content-center">
+            <h1>Generador de gifs</h1>
+            <p>Busca tus gifs favoritos</p>
         </div>
+
+
+
+        
+
+
+
     );
 }
 
