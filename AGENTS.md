@@ -2,11 +2,11 @@
 
 ## Layout
 
-- Official branch is `main`; it integrates modules 01, 02 and 03. Branches `01-reforzamiento_typescript`, `02-primerosPasos_React` and `03-PrimerosPasosTestingReact` stay independent for module work.
+- Official branch is `main`; it integrates modules 01, 02 and 03. Branches `01-reforzamiento_typescript`, `02-primerosPasos_React` and `03-PrimerosPasosTesting_React` stay independent for module work.
 - Independent Vite + React + TS apps, each with its own `package.json` and lockfile. Run npm commands inside the module dir, never at repo root:
-  - `01-Reforzamiento2025/` — module 01: JS/TS reinforcement (React 19, Vite 6, TS 5.8). No test framework.
-  - `02-PrimerosPasosReact/PrimerosPasosReact/` — module 02: React fundamentals (React 19, Vite 8, TS 6). The parent `02-PrimerosPasosReact/package-lock.json` is a tracked leftover; use the nested one. No test framework.
-  - `03-PrimerosPasosTestingReact/` — module 03: module 02 app plus Vitest + Testing Library (React 19, Vite 8, TS 6, Vitest 5).
+  - `01-reforzamiento_typescript/` — module 01: JS/TS reinforcement (React 19, Vite 6, TS 5.8). No test framework.
+  - `02-PrimerosPasos_React/` — module 02: React fundamentals (React 19, Vite 8, TS 6). No test framework.
+  - `03-PrimerosPasosTesting_React/` — module 03: module 02 app plus Vitest + Testing Library (React 19, Vite 8, TS 6, Vitest 5).
 - No root CI. Root PDFs are gitignored course material.
 
 ## Commands
@@ -14,7 +14,7 @@
 Module 01:
 
 ```bash
-cd 01-Reforzamiento2025
+cd 01-reforzamiento_typescript
 npm install
 npm run dev
 npm run build      # tsc -b && vite build
@@ -25,7 +25,7 @@ npx tsc -b
 Module 02:
 
 ```bash
-cd 02-PrimerosPasosReact/PrimerosPasosReact
+cd 02-PrimerosPasos_React
 npm install
 npm run dev
 npm run build
@@ -36,7 +36,7 @@ npx tsc -b
 Module 03:
 
 ```bash
-cd 03-PrimerosPasosTestingReact
+cd 03-PrimerosPasosTesting_React
 npm install
 npm run dev
 npm test

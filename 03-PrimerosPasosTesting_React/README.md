@@ -1,6 +1,6 @@
 # Testing React 2026 · TypeScript
 
-Rama independiente `03-PrimerosPasosTestingReact`. Contiene una copia de la app del módulo 02 en esta carpeta, con Vitest configurado.
+Rama independiente `03-PrimerosPasosTesting_React`. Contiene una copia de la app del módulo 02 en esta carpeta, con Vitest configurado.
 
 **Autor:** Edison Andrés Pérez Martínez
 

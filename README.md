@@ -10,10 +10,10 @@ Apuntes y ejercicios del curso **React de cero a experto** de Fernando Herrera (
 | --- | --- |
 | `01-reforzamiento_typescript` | Módulo 01 — JavaScript moderno y TypeScript |
 | `02-primerosPasos_React` | Módulo 02 — fundamentos de React con Vite + TypeScript |
-| `03-PrimerosPasosTestingReact` | Módulo 03 — testing con Vitest + Testing Library |
+| `03-PrimerosPasosTesting_React` | Módulo 03 — testing con Vitest + Testing Library |
 | `main` | Integración de los módulos 01, 02 y 03 |
 
-## Módulo 01 — Reforzamiento (`01-Reforzamiento2025/`)
+## Módulo 01 — Reforzamiento (`01-reforzamiento_typescript/`)
 
 JavaScript moderno y TypeScript antes de entrar de lleno a React.
 
@@ -38,7 +38,7 @@ Los tipos de apoyo están en `src/data/heroes.data.ts` y `src/data/giphy.respons
 ### Cómo ejecutar
 
 ```bash
-cd 01-Reforzamiento2025
+cd 01-reforzamiento_typescript
 npm install
 npm run dev
 npm run build   # tsc -b && vite build
@@ -48,7 +48,7 @@ npx tsc -b
 
 Para probar otro ejercicio, abre `src/main.tsx` y deja una sola importación de `./bases/...` activa. Los ejercicios 10 y 11 requieren `VITE_GIPHY_API_KEY` en `.env.local` (ver `.env.example`).
 
-## Módulo 02 — Primeros pasos con React (`02-PrimerosPasosReact/PrimerosPasosReact/`)
+## Módulo 02 — Primeros pasos con React (`02-PrimerosPasos_React/`)
 
 Fundamentos de React usando Vite + TypeScript.
 
@@ -70,7 +70,7 @@ Fundamentos de React usando Vite + TypeScript.
 ### Cómo ejecutar
 
 ```bash
-cd 02-PrimerosPasosReact/PrimerosPasosReact
+cd 02-PrimerosPasos_React
 npm install
 npm run dev
 npm run build
@@ -80,7 +80,7 @@ npx tsc -b
 
 `main.tsx` monta `PrimerComponente` en `#root`. Para probar `ComponenteTarea`, cambia el import/JSX en `main.tsx`.
 
-## Módulo 03 — Testing con Vitest (`03-PrimerosPasosTestingReact/`)
+## Módulo 03 — Testing con Vitest (`03-PrimerosPasosTesting_React/`)
 
 Pruebas unitarias y de componentes sobre la app del módulo 02 usando Vitest + Testing Library.
 
@@ -104,7 +104,7 @@ Pruebas unitarias y de componentes sobre la app del módulo 02 usando Vitest + T
 ### Cómo ejecutar
 
 ```bash
-cd 03-PrimerosPasosTestingReact
+cd 03-PrimerosPasosTesting_React
 npm install
 npm run dev
 npm test
