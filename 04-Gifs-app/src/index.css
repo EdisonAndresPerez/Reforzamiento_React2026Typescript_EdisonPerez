@@ -17,6 +17,7 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
+ 
 }
 
 .montserrat-light {
@@ -43,6 +44,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 10px;
+  padding-top: 10px;
 }
 
 .search-container input {
