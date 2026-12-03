@@ -12,16 +12,21 @@ const GifsApp = () => {
         <button>Buscar</button>
       </div>
 
-
       <div className="previous-searches">
         <h2>Busquedas previas</h2>
         <ul className="previous-searches-list">
-            <li>Goku</li>
-            <li>Naruto</li>
-            <li>Tortugas ninja</li>
-
+          <li>Goku</li>
+          <li>Naruto</li>
+          <li>Tortugas ninja</li>
         </ul>
       </div>
+
+        <div className="gifs-container">
+
+        </div>
+
+
+
     </>
   );
 };
