@@ -1,6 +1,10 @@
-import { mockGifs } from "./mock-data/gifs.mock";
+import PreviousSearch from "./gifs/components/PreviousSearch";
 
 import CustomHeader from "./shared/components/CustomHeader";
+import CustomSearch from "./shared/components/CustomSearch";
+import GifList from "./gifs/components/GifList";
+
+import { mockGifs } from "./mock-data/gifs.mock";
 
 const GifsApp = () => {
   return (
@@ -13,33 +17,13 @@ const GifsApp = () => {
       />
 
       {/*Search*/}
-      <div className="search-container">
-        <input type="text" placeholder="Escribe tu  Gifs" />
-        <button>Buscar</button>
-      </div>
+      <CustomSearch buttonText="Buscar" buttonType="text" />
 
       {/*Busquedas previas*/}
-      <div className="previous-searches">
-        <h2>Busquedas previas</h2>
-        <ul className="previous-searches-list">
-          <li>Goku</li>
-          <li>Naruto</li>
-          <li>Tortugas ninja</li>
-        </ul>
-      </div>
+      <PreviousSearch previosSearch={['Goku', 'Once piece', 'DevTalles']} />
 
-      {/* */}
-      <div className="gifs-container">
-        {mockGifs.map((gif) => (
-          <div key={gif.id} className="gif-card">
-            <img src={gif.url} alt={gif.title} />
-            <h3>{gif.title}</h3>
-            <p>
-              {gif.width} x {gif.height}
-            </p>
-          </div>
-        ))}
-      </div>
+      {/*gifs*/}
+      <GifList gifs={mockGifs} />
     </>
   );
 };
