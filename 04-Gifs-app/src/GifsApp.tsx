@@ -33,7 +33,7 @@ const GifsApp = () => {
       <CustomSearch buttonText="Buscar" buttonType="text" />
 
       {/*Busquedas previas*/}
-      <PreviousSearch previosSearch={previousTerms} />
+      <PreviousSearch previosSearch={previousTerms} onLabelClicked={handleTermClicked} />
 
       {/*gifs*/}
       <GifList gifs={mockGifs} />
