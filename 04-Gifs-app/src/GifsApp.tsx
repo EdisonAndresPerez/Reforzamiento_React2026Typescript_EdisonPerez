@@ -5,8 +5,21 @@ import CustomSearch from "./shared/components/CustomSearch";
 import GifList from "./gifs/components/GifList";
 
 import { mockGifs } from "./mock-data/gifs.mock";
+import { useState } from "react";
+
+
+
 
 const GifsApp = () => {
+ const [previousTerms, setPreviousTerms] = useState(['arreglo con useState']);
+
+
+
+ const handleTermClicked = (term: string) => {
+
+  console.log({term})
+
+ }
   return (
     <>
       {/*Header*/}
@@ -20,7 +33,7 @@ const GifsApp = () => {
       <CustomSearch buttonText="Buscar" buttonType="text" />
 
       {/*Busquedas previas*/}
-      <PreviousSearch previosSearch={['Goku', 'Once piece', 'DevTalles']} />
+      <PreviousSearch previosSearch={previousTerms} />
 
       {/*gifs*/}
       <GifList gifs={mockGifs} />
