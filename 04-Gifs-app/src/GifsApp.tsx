@@ -7,19 +7,17 @@ import GifList from "./gifs/components/GifList";
 import { mockGifs } from "./mock-data/gifs.mock";
 import { useState } from "react";
 
-
-
-
 const GifsApp = () => {
- const [previousTerms, setPreviousTerms] = useState(['arreglo con useState']);
+  const [previousTerms, setPreviousTerms] = useState(["arreglo con useState"]);
 
+  const handleTermClicked = (term: string) => {
+    console.log({ term });
+  };
 
+  const handleSearch = (search: string) => {
+    console.log({ search });
+  };
 
- const handleTermClicked = (term: string) => {
-
-  console.log({term})
-
- }
   return (
     <>
       {/*Header*/}
@@ -30,10 +28,17 @@ const GifsApp = () => {
       />
 
       {/*Search*/}
-      <CustomSearch buttonText="Buscar" buttonType="text" />
+      <CustomSearch
+        buttonText="Buscar"
+        buttonType="text"
+        onSearch={handleSearch}
+      />
 
       {/*Busquedas previas*/}
-      <PreviousSearch previosSearch={previousTerms} onLabelClicked={handleTermClicked} />
+      <PreviousSearch
+        previosSearch={previousTerms}
+        onLabelClicked={handleTermClicked}
+      />
 
       {/*gifs*/}
       <GifList gifs={mockGifs} />
